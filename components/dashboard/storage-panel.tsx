@@ -67,7 +67,10 @@ const InventoryTrend = ({
     const pages = Math.max(1, Math.ceil(ranked.length / LEGEND_PAGE_SIZE))
     const currentPage = Math.min(page, pages)
     const offset = (currentPage - 1) * LEGEND_PAGE_SIZE
-    const visible = ranked.filter((entry) => (item ? entry.id === item.id : entry.active))
+    const currentAmount = item && items.find((entry) => entry.id === item.id)?.amount
+    const visible = item
+        ? [{ id: item.id, label: item.name, color: 'hsl(210, 72%, 50%)' }]
+        : ranked.filter((entry) => entry.active)
     const idsKey = JSON.stringify(visible.map((entry) => entry.id).sort())
     const key = JSON.stringify([idsKey, network, range])
     const result = response?.key === key ? response.result : null
@@ -171,7 +174,7 @@ const InventoryTrend = ({
                     <div>
                         <dt className='text-xs text-default-500'>{t.storage.amount}</dt>
                         <dd className='text-xl font-semibold tabular-nums'>
-                            {visible.length ? number.format(visible[0].amount) : '—'}
+                            {currentAmount != null ? number.format(currentAmount) : '—'}
                         </dd>
                     </div>
                     {hasProm && (

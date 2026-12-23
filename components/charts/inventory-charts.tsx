@@ -204,7 +204,9 @@ export const InventoryTrendChart = memo(
                 data: points,
             })),
         }
-        return <EChart instanceRef={chart} label={label} height={340} option={option} />
+        return (
+            <EChart preserveZoom instanceRef={chart} label={label} height={340} option={option} />
+        )
     },
 )
 InventoryTrendChart.displayName = 'InventoryTrendChart'
